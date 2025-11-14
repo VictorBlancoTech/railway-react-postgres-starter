@@ -1,80 +1,179 @@
-# Bun + React + PostgreSQL Starter on Railway
+# SaaS Todo Application
 
-Deploy a React application with PostgreSQL powered by the Bun runtime to Railway.
+Una aplicación SaaS completa de gestión de tareas con autenticación propia, diseño moderno y panel de administración.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/bun-react-postgres?referralCode=Bun&utm_medium=integration&utm_source=template&utm_campaign=bun)
+## Características
 
-## Local Development
+### ✅ Autenticación y Autorización
+- Sistema de autenticación propio con JWT
+- Registro y login de usuarios
+- Protección de rutas
+- Roles de usuario (user, admin)
 
-After cloning the repository: 
+### ✅ Gestión de Tareas
+- Crear, completar y eliminar tareas
+- Interfaz moderna y responsiva
+- Estadísticas en tiempo real
+- Diseño intuitivo
 
-1. Install dependencies:
+### ✅ Panel de Administración
+- Gestión de usuarios
+- Control de suscripciones
+- Métricas y estadísticas
+- Panel de control completo
+
+### ✅ Suscripciones SaaS
+- Planes: Free, Pro, Enterprise
+- Gestión de estados de suscripción
+- Sistema de permisos por nivel
+
+### ✅ Tecnologías Modernas
+- React 19 con TypeScript
+- Express.js backend
+- PostgreSQL database
+- Tailwind CSS para estilos
+- Zustand para estado
+- React Router para navegación
+
+## Instalación
+
+1. **Clona el repositorio**
 ```bash
-bun install
+git clone <tu-repositorio>
+cd saas-todo-app
 ```
 
-2. Run the development server:
+2. **Instala dependencias**
 ```bash
-bun dev
+npm install
 ```
 
-## Deployment
+3. **Configura la base de datos PostgreSQL**
+- Crea una base de datos llamada `saas_todo`
+- Actualiza la conexión en el archivo `.env`
 
-### Method 1: Deploy via CLI
-
-Make sure you have the Railway CLI installed:
-
+4. **Configura las variables de entorno**
 ```bash
-bun install -g @railway/cli
+cp .env.example .env
+# Edita .env con tus configuraciones
 ```
 
-Log into your Railway account:
-
+5. **Inicia el servidor backend**
 ```bash
-railway login
+npm run server
 ```
 
-After successfully authenticating, create a new project:
-
+6. **Inicia el frontend (en otra terminal)**
 ```bash
-# Initialize project
-railway init
-
-# Add PostgreSQL database. Make sure to add this first!
-railway add --database postgres
-
-# Add your application service.
-railway add --service bun-react-db --variables DATABASE_URL=\${{Postgres.DATABASE_URL}}
+npm run dev
 ```
 
-After the services have been created and connected, deploy the application to Railway. By default, services are only accessible within Railway's private network. To make your app publicly accessible, you need to generate a public domain.
+## Credenciales de Prueba
 
-```bash
-# Deploy your application
-railway up
+### Usuario Administrador
+- Email: `admin@saas.com`
+- Contraseña: `admin123`
 
-# Generate public domain
-railway domain
+### Usuario Regular
+- Regístrate con tu email para crear un usuario regular
+
+## Estructura del Proyecto
+
+```
+src/
+├── components/          # Componentes React
+│   ├── ui/             # Componentes UI reutilizables
+│   ├── AuthForm.tsx    # Formulario de autenticación
+│   ├── Dashboard.tsx   # Dashboard principal
+│   ├── AdminDashboard.tsx # Panel de administración
+│   ├── Layout.tsx      # Layout principal
+│   └── TodoList.tsx    # Lista de tareas
+├── stores/             # Estado global con Zustand
+│   └── authStore.ts    # Store de autenticación
+├── lib/                # Utilidades
+│   └── utils.ts        # Funciones auxiliares
+└── main.tsx           # Punto de entrada React
+
+api/
+└── server-postgres.ts  # Servidor Express con PostgreSQL
+
+db/
+├── postgres.ts         # Configuración PostgreSQL
+└── auth-postgres.ts    # Lógica de autenticación
 ```
 
-## Method 2: Deploy via Dashboard
+## API Endpoints
 
-### Step 1: Create New Project
+### Autenticación
+- `POST /api/auth/register` - Registro de usuarios
+- `POST /api/auth/login` - Inicio de sesión
+- `POST /api/auth/logout` - Cierre de sesión
+- `GET /api/auth/me` - Información del usuario actual
 
-1. Go to [Railway Dashboard](http://railway.com/?utm_medium=integration&utm_source=docs&utm_campaign=bun)
-2. Click **"New Project"**
-3. Select **"Deploy from GitHub repo"**
-4. Choose your repository
+### Tareas
+- `GET /api/todos` - Obtener tareas del usuario
+- `POST /api/todos` - Crear nueva tarea
+- `PUT /api/todos/:id` - Actualizar estado de tarea
+- `DELETE /api/todos/:id` - Eliminar tarea
 
-### Step 2: Generate Public Domain
+### Administración
+- `GET /api/admin/users` - Listar todos los usuarios (admin)
+- `PUT /api/admin/users/:id/subscription` - Actualizar suscripción (admin)
 
-1. Select your service
-2. Go to **"Settings"** tab
-3. Under **"Networking"**, click **"Generate Domain"**
+## Desarrollo
 
-Your website is now live! Railway auto-deploys on every GitHub push.
+### Scripts Disponibles
 
----
+- `npm run dev` - Inicia el servidor de desarrollo Vite
+- `npm run build` - Construye la aplicación para producción
+- `npm run preview` - Previsualiza la build de producción
+- `npm run server` - Inicia el servidor backend
+- `npm start` - Inicia el servidor en producción
 
-- [Bun Documentation](https://bun.com/docs)
-- [Railway Documentation](https://docs.railway.app)
+### Variables de Entorno
+
+```env
+# Database Configuration
+DATABASE_URL=postgresql://usuario:contraseña@localhost:5432/saas_todo
+
+# JWT Secret
+JWT_SECRET=tu-secreto-jwt-aqui
+
+# Server Configuration
+PORT=3001
+NODE_ENV=development
+```
+
+## Características de Seguridad
+
+- Contraseñas hasheadas con bcrypt
+- Tokens JWT con expiración
+- Protección de rutas por autenticación
+- Validación de entrada en el servidor
+- CORS configurado apropiadamente
+
+## Despliegue
+
+### Railway (Recomendado)
+1. Conecta tu repositorio a Railway
+2. Configura las variables de entorno
+3. Railway detectará automáticamente el proyecto
+4. El despliegue será automático
+
+### Otros Servicios
+- Asegúrate de tener PostgreSQL disponible
+- Configura las variables de entorno apropiadamente
+- Construye el frontend con `npm run build`
+- Inicia el servidor con `npm start`
+
+## Contribuir
+
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
+
+## Licencia
+
+Este proyecto está bajo la Licencia MIT.
